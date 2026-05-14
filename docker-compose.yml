@@ -1,0 +1,9 @@
+services:
+  veras_transcripts:
+    build: .
+    container_name: veras_transcripts
+    ports:
+      - "9345:9345"
+    volumes:
+      - ./videos:/app/videos
+      - ./thumbnails:/app/thumbnails

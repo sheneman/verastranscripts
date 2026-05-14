@@ -1,0 +1,27 @@
+# Media files - too large for git
+videos/
+transcripts_json/
+transcripts_txt/
+thumbnails/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Environment
+.env

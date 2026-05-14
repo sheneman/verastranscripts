@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veras Transcripts</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">&#9654;</span>
+          <span class="logo-text">Veras<span class="accent">Transcripts</span></span>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <button class="nav-btn active" data-page="library" onclick="navigate('library')">
+          <span class="nav-icon">&#128193;</span> Library
+        </button>
+        <button class="nav-btn" data-page="player" onclick="navigate('player')">
+          <span class="nav-icon">&#9654;</span> Player
+        </button>
+        <button class="nav-btn" data-page="search" onclick="navigate('search')">
+          <span class="nav-icon">&#128269;</span> Search
+        </button>
+      </div>
+
+      <div class="nav-section" id="category-nav">
+        <div class="nav-section-title">Categories</div>
+        <div id="category-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div id="video-count">Loading...</div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+      <!-- Page: Library -->
+      <div id="page-library" class="page active">
+        <div class="page-header">
+          <h1>Video Library</h1>
+          <div class="page-controls">
+            <input type="text" id="library-filter" placeholder="Filter videos..." class="search-input" oninput="filterLibrary()">
+            <select id="library-sort" onchange="filterLibrary()">
+              <option value="name">Sort by Name</option>
+              <option value="duration">Sort by Duration</option>
+              <option value="category">Sort by Category</option>
+            </select>
+          </div>
+        </div>
+        <div id="library-grid" class="video-grid"></div>
+        <div id="library-pagination" class="pagination hidden"></div>
+      </div>
+
+      <!-- Page: Player -->
+      <div id="page-player" class="page">
+        <div id="player-empty" class="empty-state">
+          <div class="empty-icon">&#9654;</div>
+          <h2>Select a Video</h2>
+          <p>Choose a video from the library to start watching with transcript.</p>
+          <button class="btn btn-primary" onclick="navigate('library')">Browse Library</button>
+        </div>
+        <div id="player-container" class="hidden">
+          <div class="player-layout">
+            <div class="player-video-section">
+              <div class="video-wrapper">
+                <video id="video-player" controls preload="metadata" poster="" playsinline webkit-playsinline x5-video-player-type="h5" x5-video-player-fullscreen="true">
+                  Your browser does not support video.
+                </video>
+              </div>
+              <div class="video-info">
+                <div class="video-title-bar">
+                  <h2 id="video-title"></h2>
+                  <span id="video-duration" class="badge"></span>
+                </div>
+                <div class="video-meta">
+                  <span id="video-category" class="meta-tag"></span>
+                  <span id="video-subcategory" class="meta-tag"></span>
+                </div>
+              </div>
+            </div>
+            <div class="player-transcript-section">
+              <div class="transcript-header">
+                <h3>Transcript</h3>
+                <div class="transcript-controls">
+                  <button id="transcript-scroll-btn" class="btn btn-sm" onclick="toggleTranscriptScroll()" title="Toggle scroll to current segment">&#8619; Follow</button>
+                  <input type="text" id="transcript-search" placeholder="Search transcript..." class="search-input" oninput="searchTranscript()">
+                  <button id="transcript-play-btn" class="btn btn-sm" onclick="playTranscript()" title="Play from current position">&#9654; Play</button>
+                </div>
+              </div>
+              <div id="transcript-content" class="transcript-body"></div>
+              <div id="transcript-search-results" class="search-results hidden">
+                <div class="search-results-header">
+                  <span id="search-result-count"></span>
+                  <div class="search-nav">
+                    <button class="btn btn-sm" onclick="goToSearchResult(-1)">&#9664;</button>
+                    <span id="search-current"></span>
+                    <button class="btn btn-sm" onclick="goToSearchResult(1)">&#9654;</button>
+                  </div>
+                </div>
+                <div id="search-results-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page: Search -->
+      <div id="page-search" class="page">
+        <div class="page-header">
+          <h1>Search All Transcripts</h1>
+          <p class="page-subtitle">Find specific content across all video transcripts</p>
+        </div>
+        <div class="search-page-controls">
+          <input type="text" id="global-search" placeholder="Search keywords across all transcripts..." class="search-input search-input-lg" oninput="debounceGlobalSearch()">
+          <div class="search-filters">
+            <select id="global-category-filter" onchange="globalSearch()">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+        </div>
+        <div id="global-search-results" class="search-results-global"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
